@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: staging
+    schema: staging
+    tables:
+      - name: new_customers_2024
+  - name: catalog
+    schema: catalog
+    tables:
+      - name: product_catalog
+  - name: reference
+    schema: reference
+    tables:
+      - name: sales_regions

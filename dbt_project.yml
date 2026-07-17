@@ -34,3 +34,18 @@ models:
     # Config indicated by + and applies to all files under models/example/
     example:
       +materialized: view
+
+seeds:
+  duckdb_project_toy:
+    ecom:
+      raw_customers:
+        +column_types:
+          id: varchar
+          name: varchar
+          signup_date: date
+    customers:
+      +schema: staging
+    products:
+      +schema: catalog
+    regions:
+      +schema: reference

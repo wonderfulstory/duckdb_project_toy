@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: gold_customer_summary
+    description: Aggregated summary of customer orders, including type and spending
+    columns:
+      - name: customer_id
+        description: Unique identifier for the customer (UUID)
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        description: Customer’s full name
+        tests:
+          - not_null
+      - name: customer_type
+        description: Customer category (New or Existing)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['New', 'Existing']
+      - name: total_orders
+        description: Total number of orders placed
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+      - name: total_spent
+        description: Total amount spent in cents
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+  # TODO: Add gold_store_performance, gold_product_sales

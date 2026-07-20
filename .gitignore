@@ -3,3 +3,16 @@ target/
 dbt_packages/
 logs/
 .env
+
+# Local Python environment and DuckDB runtime data
+.venv/
+*.duckdb
+
+# Generated order batch; the Airflow DAG recreates this file on every run.
+seeds/ecom/raw_orders.csv
+
+# Keep DAG source, but exclude Airflow metadata, credentials, logs, and output.
+airflow/*
+!airflow/dags/
+!airflow/dags/*.py
+airflow/dags/__pycache__/

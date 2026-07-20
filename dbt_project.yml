@@ -43,6 +43,16 @@ seeds:
           id: varchar
           name: varchar
           signup_date: date
+      raw_orders:
+        +column_types:
+          order_id: varchar
+          customer_id: varchar
+          ordered_at: timestamp
+          store_id: varchar
+          subtotal: integer
+          tax_paid: integer
+          order_total: integer
+          inserted_at: timestamp
     customers:
       +schema: staging
     products:
